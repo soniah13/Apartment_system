@@ -16,5 +16,16 @@ class Apartment(models.Model):
                                          blank=True,related_name='managed_apartments',default=None)
     landlord = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE, related_name='owned_apartments', default=None)
 
+    # CUSTOM MODEL PERMISSIONS
+
+    class Meta:
+        permissions = [
+            ('view_all_properties', 'Can view all properties'),
+            ('add_property', 'Can add a property'),
+            ('change_property', 'Can change a property'),
+            ('delete_property', 'Can delete a property'),
+            ('publish_property', 'Can publish a property'),
+        ]
+
     def __str__(self):
         return self.apartment_name
