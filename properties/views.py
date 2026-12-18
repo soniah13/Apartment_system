@@ -6,9 +6,8 @@ from rest_framework.response import Response
 from rest_framework import status
 from .models import *
 from .serializers import *
-from .permissions import HasPropertyPermission
+from .permissions import has_property_permission as has_permission
 
-has_permission = HasPropertyPermission().has_property_permission
 
 
 # 1. LIST AND CREATE APARTMENTS
@@ -22,7 +21,7 @@ def apartment_list_create(request):
     if request.method == 'GET':
 
         if not has_permission(
-            request,
+            request.user,
             'view_all_properties'
         ):
             return Response(

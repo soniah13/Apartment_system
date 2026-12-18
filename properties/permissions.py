@@ -1,21 +1,10 @@
-from rest_framework.permissions import BasePermission
+from .models import Apartment
 
 
-class HasPropertyPermission(BasePermission):
+def has_property_permission(user, permission):
 
-    def has_property_permission(self, request, view):
+    app_label = Apartment._meta.app_label
 
-        permission = getattr(
-            view,
-            'required_permission',
-            None
-        )
-
-        # If no permission was specified,
-        # deny access by default.
-        if not permission:
-            return False
-
-        return request.user.has_perm(
-            f'properties.{permission}'
-        )
+    return user.has_perm(
+        f'{app_label}.{permission}'
+    )
