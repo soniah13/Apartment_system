@@ -347,6 +347,7 @@ from decouple import config
 import cloudinary
 import cloudinary.uploader
 import cloudinary.api
+from datetime import timedelta
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -487,7 +488,12 @@ MAILERS = {
 REST_FRAMEWORK = {
     # Tells DRF to use drf-spectacular for generating schemas
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
-
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+              'rest_framework_simplejwt.authentication.JWTAuthentication',
+         ],
+         "DEFAULT_PERMISSION_CLASSES":[
+             "rest_framework.permissions.IsAuthenticated",
+         ]
 }
 
 SPECTACULAR_SETTINGS = {
@@ -498,14 +504,6 @@ SPECTACULAR_SETTINGS = {
     'COMPONENT_SPLIT_REQUEST': True, 
 }
 
-REST_FRAMEWORK = {
-     'DEFAULT_AUTHENTICATION_CLASSES': [
-          'rest_framework_simplejwt.authentication.JWTAuthentication',
-     ],
-     "DEFAULT_PERMISSION_CLASSES":[
-         "rest_framework.permissions.IsAuthenticated",
-     ]
-}
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),

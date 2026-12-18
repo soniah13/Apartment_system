@@ -42,7 +42,7 @@ def setup_rbac():
         name='tenant'
     )
 
-    tenant_group.permissions.set([])
+    tenant_group.permissions.set([view_all_properties])
 
     print(f"Tenant group {'created' if created else 'updated'}")
 

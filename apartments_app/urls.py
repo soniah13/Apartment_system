@@ -6,5 +6,6 @@ from .views import *
 
 
 urlpatterns = [
-    path('register/', views.register_user, name="register")
+    path('register/', views.register_user, name="register"),
+    path("login/", login_user, name="login_user"),
 ]

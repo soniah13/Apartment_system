@@ -14,7 +14,7 @@ class UserSerializer(serializers.ModelSerializer):
     confirm_password = serializers.CharField(write_only=True,required=True)
 
     profile_picture_file = serializers.ImageField(write_only=True, required=False)
-    profile_picture_url = serializers.URLField(source='profile_picture.url', write_only=True, required=False)
+    profile_picture_url = serializers.URLField(write_only=True, required=False)
     profile_picture = serializers.SerializerMethodField(read_only=True)
 
 
@@ -41,7 +41,7 @@ class UserSerializer(serializers.ModelSerializer):
         read_only_fields = ['id']
     def get_profile_picture(self, obj):
         if obj.profile_picture:
-            return obj.profile_picture.url
+            return obj.profile_picture
         return None
 
     def validate(self, attrs):
