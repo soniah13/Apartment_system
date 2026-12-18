@@ -3,7 +3,7 @@ from rest_framework.permissions import BasePermission
 
 class HasPropertyPermission(BasePermission):
 
-    def has_permission(self, request, view):
+    def has_property_permission(self, request, view):
 
         permission = getattr(
             view,
