@@ -1,12 +1,14 @@
 from django.shortcuts import render
 from rest_framework.decorators import (api_view,permission_classes,parser_classes)
-from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.parsers import (MultiPartParser,FormParser,JSONParser)
 from rest_framework.response import Response
 from rest_framework import status
 from .models import *
 from .serializers import *
-from .permissions import has_property_permission
+from .permissions import HasPropertyPermission
+
+has_permission = HasPropertyPermission().has_property_permission
 
 
 # 1. LIST AND CREATE APARTMENTS
@@ -19,8 +21,8 @@ def apartment_list_create(request):
     # GET ALL APARTMENTS
     if request.method == 'GET':
 
-        if not has_property_permission(
-            request.user,
+        if not has_permission(
+            request,
             'view_all_properties'
         ):
             return Response(
@@ -43,7 +45,7 @@ def apartment_list_create(request):
     # CREATE AN APARTMENT
     if request.method == 'POST':
 
-        if not has_property_permission(
+        if not has_permission(
             request.user,
             'add_property'
         ):
@@ -95,7 +97,7 @@ def apartment_detail(request, pk):
     # RETRIEVE ONE APARTMENT
     if request.method == 'GET':
 
-        if not has_property_permission(
+        if not has_permission(
             request.user,
             'view_all_properties'
         ):
@@ -111,7 +113,7 @@ def apartment_detail(request, pk):
     # UPDATE AN APARTMENT
     elif request.method in ['PUT', 'PATCH']:
 
-        if not has_property_permission(
+        if not has_permission(
             request.user,
             'change_property'
         ):
@@ -143,7 +145,7 @@ def apartment_detail(request, pk):
     # DELETE AN APARTMENT
     elif request.method == 'DELETE':
 
-        if not has_property_permission(
+        if not has_permission(
             request.user,
             'delete_property'
         ):
@@ -166,7 +168,7 @@ def apartment_detail(request, pk):
 @permission_classes([IsAuthenticated])
 def publish_apartment(request, pk):
 
-    if not has_property_permission(
+    if not has_permission(
         request.user,
         'publish_property'
     ):

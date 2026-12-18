@@ -24,6 +24,7 @@ urlpatterns = [
     path('api/token/access/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/users/', include("apartments_app.urls")),
+    path('api/properties/', include("properties.urls")),
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
     
     # Optional UI UIs:
